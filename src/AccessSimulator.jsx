@@ -89,6 +89,7 @@ function simulateAccess(inputData) {
   return results;
 }
 
+
 export default function AccessSimulator() {
   const [jsonInput, setJsonInput] = useState(JSON.stringify(DEFAULT_DATA, null, 2));
   const [results, setResults] = useState([]);
@@ -110,6 +111,11 @@ export default function AccessSimulator() {
     }
   };
 
+  // ✅ New clear handler
+  const handleClear = () => {
+    setResults([]);
+  };
+
   return (
     <div className="p-6 max-w-4xl mx-auto">
       <h1 className="text-xl font-bold mb-2">HR — Secure Room Access Simulator</h1>
@@ -123,12 +129,24 @@ export default function AccessSimulator() {
         className="w-full h-48 p-2 border rounded mb-4 font-mono text-sm"
       />
 
-      <button
-        onClick={handleSimulate}
-        className="bg-blue-600 text-white px-4 py-2 rounded"
-      >
-        Simulate Access
-      </button>
+      <div className="space-x-2">
+        <button
+          onClick={handleSimulate}
+          className="bg-blue-600 text-white px-4 py-2 rounded"
+        >
+          Simulate Access
+        </button>
+        {/* ✅ New Clear button */}
+        {results.length > 0 && (
+          <button
+            onClick={handleClear}
+            className="bg-gray-500 text-white px-4 py-2 rounded"
+          >
+            Clear Results
+          </button>
+        )}
+      </div>
+
       {results.length > 0 && (
         <div className="mt-6">
           <h2 className="text-lg font-semibold mb-2">Simulation Results</h2>
@@ -151,7 +169,9 @@ export default function AccessSimulator() {
                   <td className="border p-2">{r.room}</td>
                   <td className="border p-2">{r.request_time}</td>
                   <td
-                    className={`border p-2 font-bold ${r.granted ? "text-green-600" : "text-red-600"}`}
+                    className={`border p-2 font-bold ${
+                      r.granted ? "text-green-600" : "text-red-600"
+                    }`}
                   >
                     {r.granted ? "Granted" : "Denied"}
                   </td>
