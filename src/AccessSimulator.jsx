@@ -146,6 +146,24 @@ export default function AccessSimulator() {
           </button>
         )}
       </div>
+      
+      {results.length > 0 && (
+  <button
+    onClick={() => {
+      const blob = new Blob([JSON.stringify(results, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "access_results.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    }}
+    className="bg-green-600 text-white px-4 py-2 rounded"
+  >
+    Download Results
+  </button>
+)}
+
 
       {results.length > 0 && (
         <div className="mt-6">
