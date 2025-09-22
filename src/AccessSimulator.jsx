@@ -161,24 +161,27 @@ export default function AccessSimulator() {
                 <th className="border p-2">Reason</th>
               </tr>
             </thead>
-            <tbody>
-              {results.map((r, i) => (
-                <tr key={i}>
-                  <td className="border p-2">{i + 1}</td>
-                  <td className="border p-2">{r.id}</td>
-                  <td className="border p-2">{r.room}</td>
-                  <td className="border p-2">{r.request_time}</td>
-                  <td
-                    className={`border p-2 font-bold ${
-                      r.granted ? "text-green-600" : "text-red-600"
-                    }`}
-                  >
-                    {r.granted ? "Granted" : "Denied"}
-                  </td>
-                  <td className="border p-2">{r.reason}</td>
-                </tr>
-              ))}
-            </tbody>
+             <tbody>
+        {results.map((r, i) => (
+    <tr
+      key={i}
+      className={r.granted ? "bg-green-50" : "bg-red-50"}
+    >
+      <td className="border p-2">{i + 1}</td>
+      <td className="border p-2">{r.id}</td>
+      <td className="border p-2">{r.room}</td>
+      <td className="border p-2">{r.request_time}</td>
+      <td
+        className={`border p-2 font-bold ${
+          r.granted ? "text-green-600" : "text-red-600"
+        }`}
+      >
+        {r.granted ? "Granted" : "Denied"}
+      </td>
+      <td className="border p-2">{r.reason}</td>
+    </tr>
+  ))}
+</tbody>
           </table>
         </div>
       )}
